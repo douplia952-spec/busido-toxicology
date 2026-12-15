@@ -1,0 +1,1 @@
+const fs=require('node:fs');const read=p=>fs.readFileSync(__dirname+'/'+p,'utf8');const source='const GROUPS='+JSON.stringify(JSON.parse(read('catalog.json')))+';\n'+read('core.js')+'\n'+read('ui.js');fs.writeFileSync(__dirname+'/index.html',read('template.html').replace('<!-- APPLICATION -->','<script>'+source+'</script>'));
