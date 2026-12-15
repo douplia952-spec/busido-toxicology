@@ -2,7 +2,24 @@
 const MODES={
  unknown:['Количество неизвестно','',''], mg:['Масса действующего вещества, мг','Масса, мг',''], g:['Масса действующего вещества, г','Масса, г',''], mcg:['Масса действующего вещества, мкг','Масса, мкг',''], tablet:['Таблетки, капсулы, единицы','Количество единиц','мг действующего вещества / единица'], liquid:['Раствор: мг/мл','Объём, мл','Концентрация, мг/мл'], liquid5:['Раствор: мг/5 мл','Объём, мл','Концентрация, мг/5 мл'], masspct:['Массовый процент (г/100 г)','Масса продукта, г','Массовая доля, %'], volpct:['Массо-объёмный процент (г/100 мл)','Объём, мл','Концентрация, % м/об'], mgperg:['Концентрация в продукте: мг/г','Масса продукта, г','Концентрация, мг/г'], mgperkg:['Концентрация в продукте: мг/кг','Масса продукта, г','Концентрация, мг/кг продукта'], product:['Известна только масса продукта','Масса продукта, г',''], pieces:['Количество и масса одной единицы продукта','Количество единиц','Масса одной единицы, г'], chocolate:['Шоколад / какао — масса в граммах','Масса шоколадного компонента, г',''], chocolatepieces:['Шоколад / какао — дольки, плитки, конфеты','Количество единиц (допустимы доли)','Масса шоколада в одной единице, г']
 };
-const CHOC={white:['Белый шоколад',0.04,0.04],milk:['Молочный',2.3,2.3],dark:['Тёмный / полусладкий, процент неизвестен',5.3,5.6],baking:['Несладкий пекарский / какао тёртое',15.5,15.5],powder:['Какао-порошок',28.5,28.5],percent:['Известен процент какао',null,null],unknown:['Вид или состав неизвестен',null,null]};
+const CHOC={
+ white:['Белый шоколад (в том числе пористый)',0.04,0.04],
+ milk:['Молочный шоколад (в том числе пористый)',2.3,2.3],
+ dark:['Сладкий / полусладкий тёмный шоколад',5.3,5.6],
+ bitter:['Горький / высокопроцентный, процент неизвестен',null,null],
+ ...Object.fromEntries([50,55,60,65,70,72,75,80,85,90,95,99,100].map(p=>['pct'+p,['Тёмный / горький '+p+'% (оценка)',15.5*p/100,15.5*p/100]])),
+ percent:['Тёмный / горький — указать процент какао',null,null],
+ baking:['Несладкий пекарский шоколад / какао тёртое',15.5,15.5],
+ powder:['Чистый какао-порошок без добавок',28.5,28.5],
+ hulls:['Какао-шелуха (оболочки какао-бобов)',9,9],
+ beans:['Какао-бобы / какао-крупка (нет надёжной единой концентрации)',null,null],
+ butter:['Какао-масло / заменители (уточнить состав)',null,null],
+ ruby:['Рубиновый шоколад (Ruby), состав уточняется',null,null],
+ caramel:['Карамелизированный / золотой шоколад, состав уточняется',null,null],
+ coating:['Кондитерская глазурь / состав неизвестен',null,null],
+ mixed:['Конфеты, выпечка, напитки — шоколадный компонент неизвестен',null,null],
+ unknown:['Вид или состав неизвестен',null,null]
+};
 const SOURCES={chocolate:'https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals',xylitol:'https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs',onion:'https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals',macadamia:'https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs',grapes:'https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs',analgesics:'https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals',principles:'https://www.merckvetmanual.com/toxicology/toxicology-introduction/principles-of-toxicosis-treatment-in-animals',lilies:'https://www.fda.gov/animal-veterinary/animal-health-literacy/lovely-lilies-and-curious-cats-dangerous-combination'};
 const pos=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 function num(v){let s=String(v??'').trim();if(!s)return null;if(!/^\d+(?:[.,]\d+)?$/.test(s))return NaN;let n=Number(s.replace(',','.'));return pos(n)?n:NaN;}
